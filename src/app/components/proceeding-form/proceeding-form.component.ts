@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   VcButtonComponent,
-  VcHeadingComponent,
+  VcCheckboxComponent,
   VcInputComponent,
   VcSelectComponent,
-  VcTextComponent
+  VcTextareaComponent
 } from '@vyracare/design-system';
 import type { VcSelectOption } from '@vyracare/design-system';
 import { AestheticProcedurePayload } from '../../models/proceeding.model';
@@ -15,14 +15,13 @@ import { AestheticProcedurePayload } from '../../models/proceeding.model';
   selector: 'vyracare-proceeding-form',
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     VcButtonComponent,
-    VcHeadingComponent,
+    VcCheckboxComponent,
     VcInputComponent,
     VcSelectComponent,
-    VcTextComponent
-  ],
+    VcTextareaComponent
+],
   templateUrl: './proceeding-form.component.html',
   styleUrl: './proceeding-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
