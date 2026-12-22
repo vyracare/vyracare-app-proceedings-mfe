@@ -15,6 +15,29 @@
       "prefix": "app",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true,
+            "tsConfig": "tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "vyracare-app-proceedings-mfe:native-esbuild:production"
+            },
+            "development": {
+              "target": "vyracare-app-proceedings-mfe:native-esbuild:development",
+              "dev": true
+            },
+            "dev": {
+              "target": "vyracare-app-proceedings-mfe:native-esbuild:dev"
+            },
+            "hml": {
+              "target": "vyracare-app-proceedings-mfe:native-esbuild:hml"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "build-webpack": {
           "builder": "@angular-builders/custom-webpack:browser",
           "options": {
             "tsConfig": "tsconfig.app.json",
@@ -122,13 +145,25 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "vyracare-app-proceedings-mfe:serve-native-original:development",
+            "tsConfig": "tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "serve-webpack": {
           "builder": "@angular-builders/custom-webpack:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "vyracare-app-proceedings-mfe:build:production"
+              "buildTarget": "vyracare-app-proceedings-mfe:build-webpack:production"
             },
             "development": {
-              "buildTarget": "vyracare-app-proceedings-mfe:build:development"
+              "buildTarget": "vyracare-app-proceedings-mfe:build-webpack:development"
             }
           },
           "defaultConfiguration": "development",
@@ -277,6 +312,18 @@
             }
           },
           "defaultConfiguration": "production"
+        },
+        "serve-native-original": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "vyracare-app-proceedings-mfe:native-esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4204
+          }
         }
       }
     }
